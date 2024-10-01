@@ -10,9 +10,9 @@
   + WebSocket 통신을 더 쉽게 관리하고, 메시지 전달의 규칙을 정립
 
 ### Technology Adoption 
-+ project 요구 사항
-  + Real-Time Networking
-  + Text Networking
+**project 요구 사항**
++ Real-Time Networking
++ Text Networking
 
 **기술 채택 이유**
 1. WebSocket으로 실시간 통신 구현
