@@ -14,12 +14,10 @@
   
 1. API 개요 (Overview)
 2. 엔드포인트 (API EndPoints)
-3. 요청 및 응답 (Request & Response)
-4. 인증 및 권한 (Authentication & Authorization)
-5. 에러 처리 (Error Handling)
-6. 테스트 케이스 (Test Case)
-7. 성능 및 최적화 (Performance & Optimization)
-8. 추가 설명 (Additional Features)
+3. 인증 및 권한 (Authentication & Authorization)
+4. 테스트 케이스 (Test Case)
+5. 성능 및 최적화 (Performance & Optimization)
+6. 추가 설명 (Additional Features)
 
 ---
 
@@ -48,7 +46,6 @@ User API는 사용자 계정 관리를 담당하는 API이다.
 		}  
 }
 ```
-
 
 ### 회원가입
 - 기능 : 유저가 입력한 폼 데이터로 회원가입을 요청
@@ -189,44 +186,275 @@ User API는 사용자 계정 관리를 담당하는 API이다.
   ```
 
 ### 유저 랭킹 조회
-- 기능
-- URL
-- Request
+- 기능 : 유저들의 작일 공부시간 랭킹
+- Method : `GET`
+- URL : `/api/v1/users/{userId}/ranks`
+- Request : `null`
 - Response
+``` json
+// 200 OK
+{
+	"data" : [
+			{
+					"rank" : 1,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 2,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 3,
+					"nickname" : "ian",
+					"time" : "23:59:59"						
+			},
+			{
+					"rank" : 4,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 5,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 6,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 7,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 8,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 9,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 10,
+					"nickname" : "ian",
+					"time" : "23:59:59"
+			},
+			{
+					"rank" : 32,
+					"nickname" : "나",
+					"time" : "23:59:58"
+			}
+	]
+}
+
+// 404 Not Found
+{
+	"message" : "A user with {userId} not found"
+}
+```
 
 ### 닉네임 중복 검사
-- 기능
-- URL
-- Request
+- 기능 : 닉네임 중복 검사 요청
+- Method : `GET`
+- URL : `/api/v1/users/nickname?nickname={nickname}`
+- Request : Query Parameter
 - Response
+``` json
+// 200 OK 
+null
+
+// 409 Conflict
+{
+	"message": "Nickname already in use"
+}
+```
 
 ### 비밀번호 재설정
-- 기능
-- URL
+- 기능 : 이메일 인증을 통한 비밀번호 재설정 기능
+- Method : `PATCH`
+- URL : `/api/v1/users/password`
 - Request
+  - body
+  ``` json
+  {
+  	"email" : "jms0538@naver.com",
+  	"password" : "qlalfqjsgh12!@"
+  }
+  ```
 - Response
+  ``` json
+  // 204 No Content
+  null
+
+  // 404 Not Found
+  {
+  	"message" : "A user with jms0538@naver.com is not fonud"
+  }
+  ```
 
 ### 유저 하루 공부 시간 조회
-- 기능
-- URL
-- Request
+- 기능 : 요청한 유저의 하루 공부시간 조회
+- Method : `GET`
+- URL : `/api/v1/users/{userId}/time`
+- Request : Path Variable
 - Response
+  ``` json
+  // 200 OK
+  {
+  	"data":
+  		{
+  			"id": 1,
+  			"time": "23:15:00",
+  			"user": {
+  					"id" : 1,
+  					"email" : "jms0538@naver.com",
+  					"nickname" : "ian",
+  					"profileImage" : "s3 url",
+  					"createdAt" : "2024-08-12 00:00:00"
+  					"authType" : "LOCAL" 
+  				}
+  			}
+  		}
+  }
+  
+  // 404 Not Found
+  {
+  	"message" : "A user with {userId} not found"
+  }
+  ```
 
 ### 유저 하루 공부 시간 업데이트
-- 기능
-- URL
+- 기능 : 스터디룸 퇴상 시 유저의 공부시간 업데이트
+- Method : `PATCH`
+- URL : `/api/v1/users/{userId}/time`
 - Request
+  - body : 최신화된 누적시간을 Body에 담아서 요청.
+  ``` json
+  {
+      "time" : "11:00:03"
+  }
+  ```
 - Response
 
 ### 유저 마이페이지 차트 데이터 요청
-- 기능
-- URL
-- Request
+- 기능 : 마이페이지에 본인의 스터디시간 차트 데이터 제공
+- Method : `GET`
+- URL : `/api/v1/users/chart/{userId}`
+- Request : Path Variable
 - Response
+  ``` json
+  // 200 OK
+  {
+    "data": [
+        {
+            "type": "weekly",
+            "no": 7,
+            "time": "11:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 6,
+            "time": "12:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 5,
+            "time": "00:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 4,
+            "time": "00:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 3,
+            "time": "00:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 2,
+            "time": "12:00:00"
+        },
+        {
+            "type": "weekly",
+            "no": 1,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 12,
+            "time": "23:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 11,
+            "time": "12:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 10,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 9,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 8,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 7,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 6,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 5,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 4,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 3,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 2,
+            "time": "00:00:00"
+        },
+        {
+            "type": "monthly",
+            "no": 1,
+            "time": "00:00:00"
+        }
+    ]
+  }
 
-
-
-
+  // 404 Not Found
+  {
+  	"message": "A user with {userId} not found"
+  }
+  ```
 
 # Auth API
 
