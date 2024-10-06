@@ -5,5 +5,5 @@
 ### 📞 [WebRTC](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/WebRTC)  
 ### 🔔 [SSE](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/%08SSE)  
 ### 🚢 [Deployment](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/Deployment)  
-### ☄️ [Trouble Shooting](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/8%EF%B8%8F%E2%83%A3-Trouble-Shooting)
+### ☄️ [Trouble Shooting](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/Deployment)
 
