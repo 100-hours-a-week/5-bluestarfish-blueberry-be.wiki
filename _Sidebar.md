@@ -12,6 +12,6 @@
 ---  
 **🚢 [Deployment](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/Deployment)**  
 ---  
-**☄️ [Trouble Shooting](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/Deployment)**  
+**☄️ [Trouble Shooting](https://github.com/100-hours-a-week/5-bluestarfish-blueberry-be/wiki/Trouble-Shooting)**  
 ---
 
