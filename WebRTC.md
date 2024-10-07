@@ -95,7 +95,7 @@ sequenceDiagram
     participant Signaling_Server as 시그널링 서버 (Spring)
         
     New_User_Client ->> Signaling_Server: receiveVideo 를 통해서 iceCandidate받고 sdp offer 전송
-    Signaling_Server ->> Signaling_Server: - 해당 유저세션 찾아서 리소스 해제하고 방에서 제거
+    Signaling_Server ->> Signaling_Server: 해당 유저세션 찾아서 리소스 해제하고 방에서 제거
     
 ```
 
