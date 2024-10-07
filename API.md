@@ -1,23 +1,7 @@
-해당 페이지에서는 각 도메인 별 API에 대한 설명을 작성한다.
+https://aged-income-154.notion.site/API-113e3d394f9a80d28c0afa0e7bf6a202?pvs=4
 
-차례는 다음과 같다.
-  
-**1. User**  
-**2. Auth**  
-**3. Room**  
-**4. Post**  
-**5. Chat**  
-**6. Notification**  
-  
-  
-각 도메인 별 내용의 구성은 다음과 같다.
-  
-1. API 개요 (Overview)
-2. 엔드포인트 (API EndPoints)
-3. 인증 및 권한 (Authentication & Authorization)
-4. 테스트 케이스 (Test Case)
-5. 성능 및 최적화 (Performance & Optimization)
-6. 추가 설명 (Additional Features)
+전체 API 내용은 위 페이지에 게시했다.  
+아래 내용은 User API 관련 내용만 작성해 두었다.
 
 ---
 
